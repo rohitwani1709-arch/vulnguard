@@ -1,0 +1,9 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["127.0.0.1:8000:8000"]   # local only; do not expose publicly without authentication
+    environment:
+      VULNGUARD_EPSS_HIGH: ${VULNGUARD_EPSS_HIGH:-0.1}
+    volumes: [vulnguard-data:/data]
+volumes:
+  vulnguard-data:

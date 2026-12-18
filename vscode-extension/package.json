@@ -1,0 +1,113 @@
+{
+ "name": "vulnguard-ai",
+ "displayName": "VulnGuard AI",
+ "version": "1.0.0",
+ "publisher": "vulnguard",
+ "engines": {
+  "vscode": "^1.85.0"
+ },
+ "main": "./out/extension.js",
+ "activationEvents": [
+  "onStartupFinished"
+ ],
+ "contributes": {
+  "commands": [
+   {
+    "command": "vulnguard.scan",
+    "title": "VulnGuard: Scan Current Project",
+    "icon": "$(refresh)"
+   },
+   {
+    "command": "vulnguard.openGraph",
+    "title": "VulnGuard: Open Dependency Graph",
+    "icon": "$(graph)"
+   },
+   {
+    "command": "vulnguard.compare",
+    "title": "VulnGuard: Compare Scan History"
+   },
+   {
+    "command": "vulnguard.simulate",
+    "title": "VulnGuard: Simulate Fix"
+   },
+   {
+    "command": "vulnguard.compareWith",
+    "title": "VulnGuard: Compare With Latest Scan"
+   },
+   {
+    "command": "vulnguard.report",
+    "title": "VulnGuard: Generate Security Report"
+   }
+  ],
+  "configuration": {
+   "title": "VulnGuard",
+   "properties": {
+    "vulnguard.apiUrl": {
+     "type": "string",
+     "scope": "machine",
+     "default": "http://127.0.0.1:8000",
+     "description": "VulnGuard backend URL"
+    }
+   }
+  },
+  "viewsContainers": {
+   "activitybar": [
+    {
+     "id": "vulnguard",
+     "title": "VulnGuard",
+     "icon": "media/shield.svg"
+    }
+   ]
+  },
+  "views": {
+   "vulnguard": [
+    {
+     "id": "vulnguard.findings",
+     "name": "Security Findings"
+    },
+    {
+     "id": "vulnguard.history",
+     "name": "Scan History"
+    }
+   ]
+  },
+  "menus": {
+   "view/title": [
+    {
+     "command": "vulnguard.scan",
+     "when": "view == vulnguard.findings",
+     "group": "navigation"
+    },
+    {
+     "command": "vulnguard.openGraph",
+     "when": "view == vulnguard.findings",
+     "group": "navigation"
+    }
+   ],
+   "commandPalette": [
+    {
+     "command": "vulnguard.simulate",
+     "when": "false"
+    },
+    {
+     "command": "vulnguard.compareWith",
+     "when": "false"
+    }
+   ]
+  }
+ },
+ "scripts": {
+  "compile": "tsc -p .",
+  "test": "tsc -p . && node --test test/core.test.js",
+  "vscode:prepublish": "npm run compile"
+ },
+ "devDependencies": {
+  "typescript": "~5.4.5",
+  "@types/vscode": "1.85.0",
+  "@types/node": "18.19.0"
+ },
+ "description": "Scans npm lockfiles for vulnerable direct and transitive dependencies, prioritises them with EPSS and CISA KEV, and shows vulnerable paths and fixes.",
+ "categories": [
+  "Other"
+ ]
+}
